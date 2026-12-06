@@ -42,7 +42,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <ProjectReference Include="..\Control\ColorfulOptionset.pcfproj" />
+    <ProjectReference Include="..\Control\Control.pcfproj" />
   </ItemGroup>
 
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />

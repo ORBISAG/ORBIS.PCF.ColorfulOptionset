@@ -1,6 +1,6 @@
 # Colorful Choice
 
-> **Credits:** This control is a revamp of the [Colorful Optionset](https://github.com/ORBISAG/ORBIS.PCF.ColorfulOptionset) by **[Diana Birkelbach](https://github.com/brasov2de)** ([ORBIS AG](https://github.com/ORBISAG)). The idea of showing each option's own colour from the column definition, the per-option JSON icon setting and the sort option are Diana's. This version rebuilds it on Fluent UI v9 and adds the features below. See [ORIGIN.md](ORIGIN.md).
+By **[Diana Birkelbach](https://github.com/brasov2de)** ([ORBIS AG](https://github.com/ORBISAG)). Version 2.0 rebuilds the control on Fluent UI v9; see [What's new in 2.0](#whats-new-in-20) and the [Changelog](#changelog).
 
 A choice (option set) field that shows the colour you gave each option in the column definition, as a coloured icon before the text or as a coloured pill. Statuses, priorities and categories become readable at a glance, on the form and in the list.
 
@@ -11,9 +11,9 @@ A choice (option set) field that shows the colour you gave each option in the co
 - [ ] Canvas apps (not tested; option colours come from Dataverse column metadata)
 - [ ] Power Pages (not tested)
 
-## What's new compared with the original
+## What's new in 2.0
 
-| | Original (v0.0.9) | Revamp (v2.0.0) |
+| | 0.0.9 | 2.0.0 |
 |---|---|---|
 | Look | Fluent UI v8 dropdown with a custom grey theme | Fluent UI v9 dropdown, the same as modern Power Apps |
 | Theme | Fixed | Follows the app's modern theme; appearance can be set |
@@ -55,10 +55,10 @@ In [make.powerapps.com](https://make.powerapps.com) open the table, then the cho
 ### Icons
 Names (not case sensitive): `Circle`, `Square`, `Diamond`, `Triangle`, `Star`, `Heart`, `Flag`, `Check`, `Dismiss`, `Warning`, `Error`, `Info`, `Question`, `Clock`, `Happy`, `Neutral`, `Sad`, `Like`, `Dislike`, `Up`, `Down`, `Right`, `Lock`, `Person`, `Fire`, `Sparkle`, `Pause`, `Play`, `Half`, or `None`.
 
-The Fluent UI v8 names that people used with the original are mapped to these, for example `CircleShapeSolid` → Circle, `FavoriteStarFill` → Star, `Emoji2` → Happy, `Sad` → Sad, `CompletedSolid` → Check, `WarningSolid` → Warning. The full list is in [options.ts](ColorfulOptionset/options.ts). An unknown name falls back to Circle.
+The Fluent UI v8 names that people used with 0.0.9 are mapped to these, for example `CircleShapeSolid` → Circle, `FavoriteStarFill` → Star, `Emoji2` → Happy, `Sad` → Sad, `CompletedSolid` → Check, `WarningSolid` → Warning. The full list is in [options.ts](ColorfulOptionset/options.ts). An unknown name falls back to Circle.
 
 ### Different icons or colours per option
-Same format as the original: JSON keyed by option **value**. Each entry can have an `icon`, a `color`, or both. A `"default"` entry sets the icon for options that aren't listed.
+Same format as 0.0.9: JSON keyed by option **value**. Each entry can have an `icon`, a `color`, or both. A `"default"` entry sets the icon for options that aren't listed.
 
 ```json
 {
@@ -73,12 +73,8 @@ Same format as the original: JSON keyed by option **value**. Each entry can have
 - No `icon`: the default icon is used.
 - Options you don't list use both fallbacks.
 
-## Upgrading from the original
-This is a **separate control** (namespace `PcfRevamp`), so it can be installed next to the original. The **Icon** and **Sort by** properties keep their names and formats, so you can copy them straight across.
-1. Import this solution.
-2. On each form, open the field's **Components**, add **Colorful Choice** and copy the Icon and Sort by values.
-3. Remove the old control from the field, save and publish.
-4. When no form uses the old control, you can delete the original solution.
+## Upgrading from 0.0.9
+2.0 keeps the control's name (`ORBIS.ColorfulOptionset`) and its **Icon** and **Sort by** properties with the same names and formats, so importing it over 0.0.9 upgrades the forms that already use it; no form changes are needed.
 
 ## Testing notes
 - Unit tests cover icon names and aliases, the JSON setting, sorting, colour fallbacks and pill text contrast (`npm test`).
@@ -97,15 +93,15 @@ npm test           # unit tests
 
 Package a solution:
 ```bash
-pac solution init --publisher-name PcfRevamp --publisher-prefix pcfr --outputDirectory solution
+pac solution init --publisher-name <YourPublisher> --publisher-prefix <prefix> --outputDirectory solution
 cd solution
 pac solution add-reference --path ..
 dotnet build -c Release   # bin/Release/solution.zip (managed: set SolutionPackageType to Managed in the .cdsproj)
 ```
 
 ## Changelog
-- **2.0.0**: Fluent UI v9 revamp: pill style, bundled SVG icons with v8 name mapping, theming, appearance, required-column handling, field security.
-- 0.0.9 and earlier: original control by Diana Birkelbach (ORBIS AG).
+- **2.0.0**: rebuilt on Fluent UI v9: pill style, bundled SVG icons with v8 name mapping, theming, appearance, required-column handling, field security.
+- 0.0.9 and earlier: see the git history.
 
 ## License
-MIT. Original © 2020 ORBIS AG. Revamp © 2026 PCF Revamp contributors. Icons from [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) © Microsoft Corporation, MIT. See [LICENSE](LICENSE).
+MIT. © 2020 ORBIS AG. Icons from [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) © Microsoft Corporation, MIT. See [LICENSE](../LICENSE).

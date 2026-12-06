@@ -8,8 +8,8 @@
   <Import Project="$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Pcf.props" Condition="Exists('$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Pcf.props')"/>
   
   <PropertyGroup>
-    <Name>ColorfulOptionset</Name>
-    <ProjectGuid>53500e3c-6072-49fa-a67b-e8059505f37b</ProjectGuid>
+    <Name>Control</Name>
+    <ProjectGuid>e399b61e-5ff2-49c9-a1a8-48d3fc93b639</ProjectGuid>
     <OutputPath>$(MSBuildThisFileDirectory)out\controls</OutputPath>
   </PropertyGroup>
 
