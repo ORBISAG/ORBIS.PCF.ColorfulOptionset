@@ -1,17 +1,42 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="ORBIS" constructor="ColorfulOptionset" version="0.0.9" display-name-key="ORBIS.ColorfulOptionset" description-key="ColorfulOptionset description" control-type="virtual">
-    <property name="optionsInput" display-name-key="OptionSet" description-key="OptionSet" of-type="OptionSet" usage="bound" required="true" />  
-    <property name="icon" display-name-key="Icon" description-key="Icon" of-type="SingleLine.Text" usage="input" required="false" />   
-    <property name="sortBy" display-name-key="Sort by" description-key="Sort by" of-type="Enum" usage="input" required="false" default-value="VALUE">      
-      <value name="VALUE" display-name-key="Value" description-key="Sort by the value of the options" default="true">VALUE</value>
-      <value name="TEXT" display-name-key="Text" description-key="Sort by the text of the options, corresponding to the user language">TEXT</value>
+  <control namespace="PcfRevamp" constructor="ColorfulOptionset" version="2.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <!-- The choice (option set) field. Colours come from each option's colour in the column definition. -->
+    <property name="optionsInput" display-name-key="Choice_Name" description-key="Choice_Desc"
+              of-type="OptionSet" usage="bound" required="true" />
+
+    <!-- Same name and format as the original: an icon name, or JSON per option value. -->
+    <property name="icon" display-name-key="Icon_Name" description-key="Icon_Desc"
+              of-type="Multiple" usage="input" required="false" />
+
+    <property name="sortBy" display-name-key="Sort_Name" description-key="Sort_Desc"
+              of-type="Enum" usage="input" required="false" default-value="VALUE">
+      <value name="VALUE" display-name-key="Sort_Value">VALUE</value>
+      <value name="TEXT" display-name-key="Sort_Text">TEXT</value>
     </property>
-    <resources>      
-      <code path="index.ts" order="1"/>      
-      <css path="CSS/ColorfulOptionset.css" order="1" />
-      <platform-library name="React" version="16.8.6" />
-      <platform-library name="Fluent" version="8.29.0" />
-    </resources>   
+
+    <property name="displayStyle" display-name-key="Style_Name" description-key="Style_Desc"
+              of-type="Enum" usage="input" required="false" default-value="icon">
+      <value name="icon" display-name-key="Style_Icon">icon</value>
+      <value name="pill" display-name-key="Style_Pill">pill</value>
+    </property>
+
+    <property name="appearance" display-name-key="Appearance_Name" description-key="Appearance_Desc"
+              of-type="Enum" usage="input" required="false" default-value="filledDarker">
+      <value name="filledDarker" display-name-key="Appearance_FilledDarker">filled-darker</value>
+      <value name="outline" display-name-key="Appearance_Outline">outline</value>
+      <value name="underline" display-name-key="Appearance_Underline">underline</value>
+      <value name="filledLighter" display-name-key="Appearance_FilledLighter">filled-lighter</value>
+    </property>
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/ColorfulOptionset.1033.resx" version="1.0.0" />
+    </resources>
   </control>
 </manifest>

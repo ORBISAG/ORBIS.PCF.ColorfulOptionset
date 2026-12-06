@@ -1,4 +1,7 @@
 # ORBIS.PCF.ColorfulOptionset
+
+> **Fluent UI v9 revamp:** the `Control` folder now holds **Colorful Choice 2.0**, a rebuild of this control on Fluent UI v9 with a pill style, theming and field security. Setup, properties and upgrade notes are in [Control/README.md](Control/README.md). The rest of this page describes the original version.
+
 This control is an optionset control for model driven apps (Dynamics 365) reflecting the options color provided in the customizing. The control is build using [office-ui-fabric-react](https://github.com/OfficeDev/office-ui-fabric-react). 
 
 Note: Right now it only support single optionset controls.
