@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>Colorful Choice</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>A choice (option set) list that shows each option&apos;s colour from the column definition, with an icon or as a coloured pill. Revamp of the Colorful Optionset by Diana Birkelbach / ORBIS AG.</value></data>
+
+  <data name="Choice_Name" xml:space="preserve"><value>Choice field</value></data>
+  <data name="Choice_Desc" xml:space="preserve"><value>The choice (option set) field to show. Set the colours on the column&apos;s options.</value></data>
+  <data name="Icon_Name" xml:space="preserve"><value>Icon</value></data>
+  <data name="Icon_Desc" xml:space="preserve"><value>An icon name such as Circle, Star or Flag (the original&apos;s Fluent UI names such as CircleShapeSolid also work), None, or JSON per option value, e.g. {&quot;1&quot;: {&quot;icon&quot;: &quot;Star&quot;, &quot;color&quot;: &quot;#ff8c00&quot;}}.</value></data>
+  <data name="Sort_Name" xml:space="preserve"><value>Sort by</value></data>
+  <data name="Sort_Desc" xml:space="preserve"><value>Order of the options.</value></data>
+  <data name="Sort_Value" xml:space="preserve"><value>Value (column order)</value></data>
+  <data name="Sort_Text" xml:space="preserve"><value>Text</value></data>
+  <data name="Style_Name" xml:space="preserve"><value>Show colour as</value></data>
+  <data name="Style_Desc" xml:space="preserve"><value>A coloured icon before the text, or the text in a coloured pill.</value></data>
+  <data name="Style_Icon" xml:space="preserve"><value>Icon</value></data>
+  <data name="Style_Pill" xml:space="preserve"><value>Pill</value></data>
+  <data name="Appearance_Name" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Appearance_Desc" xml:space="preserve"><value>Style of the box. Filled darker matches modern model-driven forms.</value></data>
+  <data name="Appearance_FilledDarker" xml:space="preserve"><value>Filled darker</value></data>
+  <data name="Appearance_Outline" xml:space="preserve"><value>Outline</value></data>
+  <data name="Appearance_Underline" xml:space="preserve"><value>Underline</value></data>
+  <data name="Appearance_FilledLighter" xml:space="preserve"><value>Filled lighter</value></data>
+
+  <data name="Placeholder" xml:space="preserve"><value>---</value></data>
+  <data name="Empty_Option" xml:space="preserve"><value>--Select--</value></data>
+</root>

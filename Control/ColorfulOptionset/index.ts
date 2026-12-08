@@ -1,137 +1,59 @@
-import {IInputs, IOutputs} from "./generated/ManifestTypes";
-import { IDropdownOption } from  "@fluentui/react/lib/Dropdown";
-import * as React from 'react';
-import * as ReactDOM from 'react-dom';
-import {ColorfulOptionsetControl, IConfig, ISetupSchema} from "./ColorfulOptionsetControl";
-
-
-
-const DEFAULT_OPTIONS : ComponentFramework.PropertyHelper.OptionMetadata[] = [{
-	Value : 1,
-	Label : "Accounting",
-	Color : "#ff0000"
-},
-{
-	Value : 2,
-	Label : "Development, this is a pretty long line",
-	Color : "#00ff00"
-},
-{
-	Value : 3,
-	Label : "Management, and this is an even longer line",
-	Color : "#0000ff"
-}, 
-{
-	Value : 4,
-	Label : "Option 4",
-	Color : "#00ffee"
-},
-{
-	Value : 5,
-	Label : "Option 5",
-	Color : "#eeccaa"
-}
-];
-
-
+import * as React from "react";
+import { webLightTheme } from "@fluentui/react-components";
+import { IInputs, IOutputs } from "./generated/ManifestTypes";
+import { Appearance, ColorfulOptionset as ColorfulOptionsetView, DisplayStyle } from "./ColorfulOptionset";
+import { buildOptions, IconConfig, parseIconConfig, RawOption } from "./options";
 
 export class ColorfulOptionset implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+    private notifyOutputChanged: () => void;
+    private value: number | null = null;
+    private iconRaw: string | null | undefined;
+    private iconConfig: IconConfig;
 
-	private allOptions : ComponentFramework.PropertyHelper.OptionMetadata[];
-	private dropdownOptions : IDropdownOption[];
-	private defaultValue : number | undefined;
-	private isDisabled : boolean;
+    public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void): void {
+        this.notifyOutputChanged = notifyOutputChanged;
+    }
 
-	private container: HTMLDivElement;
-	private currentValue: number | null;
-	private notifyOutputChanged: () => void;
+    public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
+        const p = context.parameters;
+        const field = p.optionsInput;
+        this.value = field.raw ?? null;
 
-	private config : IConfig | undefined;
+        // Re-read the Icon setting only when it changes (canvas apps can change it at run time).
+        if (this.iconConfig === undefined || p.icon.raw !== this.iconRaw) {
+            this.iconRaw = p.icon.raw;
+            this.iconConfig = parseIconConfig(p.icon.raw);
+            if (this.iconConfig.invalid) console.warn("Colorful Choice: the Icon setting isn't valid JSON, so the default icon is used.");
+        }
 
-	
-	constructor()
-	{
+        const meta = field.attributes as (ComponentFramework.PropertyHelper.FieldPropertyMetadata.OptionSetMetadata & { RequiredLevel?: number }) | undefined;
+        const options = buildOptions(meta?.Options as RawOption[] | undefined, p.sortBy.raw === "TEXT" ? "TEXT" : "VALUE", this.iconConfig);
+        // RequiredLevel 1 = system required, 2 = business required: no empty choice for those.
+        const required = meta?.RequiredLevel === 1 || meta?.RequiredLevel === 2;
 
-	}
+        return React.createElement(ColorfulOptionsetView, {
+            options,
+            value: this.value,
+            allowEmpty: !required,
+            displayStyle: (p.displayStyle.raw as DisplayStyle) === "pill" ? "pill" : "icon",
+            appearance: (p.appearance.raw as Appearance) || "filled-darker",
+            disabled: context.mode.isControlDisabled || field.security?.editable === false,
+            masked: field.security?.readable === false,
+            theme: context.fluentDesignLanguage?.tokenTheme ?? webLightTheme,
+            getString: (key: string) => context.resources.getString(key),
+            onChange: (v: number | null) => {
+                this.value = v;
+                this.notifyOutputChanged();
+            },
+        });
+    }
 
+    public getOutputs(): IOutputs {
+        // null clears the field; the generated type only says number | undefined.
+        return { optionsInput: this.value as number };
+    }
 
-	private parseIconConfig(defaultIcon : string,  iconConfig ?: string, sortBy ?: "TEXT"|"VALUE"): IConfig{
-		const isJSON = iconConfig && iconConfig.includes("{");
-		this.config = { 
-			jsonConfig : isJSON === true ? JSON.parse(iconConfig as string) as ISetupSchema : undefined,
-			defaultIconName : (!isJSON ? iconConfig : defaultIcon) ?? defaultIcon, 
-			sortBy: sortBy ?? "VALUE"	
-		}
-		return this.config;
-	}
-
-	/**
-	 * Used to initialize the control instance. Controls can kick off remote server calls and other initialization actions here.
-	 * Data-set values are not initialized here, use updateView.
-	 * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to property names defined in the manifest, as well as utility functions.
-	 * @param notifyOutputChanged A callback method to alert the framework that the control has new outputs ready to be retrieved asynchronously.
-	 * @param state A piece of data that persists in one session for a single user. Can be set at any point in a controls life cycle by calling 'setControlState' in the Mode interface.
-	 * @param container If a control is marked control-type='standard', it will receive an empty div element within which it can render its content.
-	 */
-	public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void, state: ComponentFramework.Dictionary, container:HTMLDivElement)
-	{		
-		
-		console.log("using virtual control in ColorfulOptionset");				
-		this.defaultValue = context.parameters.optionsInput.attributes?.DefaultValue;
-
-		this.container = container;
-		this.notifyOutputChanged = notifyOutputChanged;
-		
-	}
-
-	private onChange = (newValue: number |null) => {
-		this.currentValue = newValue;
-		this.notifyOutputChanged();
-	};
-
-	private renderControl(context: ComponentFramework.Context<IInputs>) : React.ReactElement {
-		console.log("entered renderControl in index.ts", context.updatedProperties);
-	
-		this.isDisabled = context.mode.isControlDisabled;
-		this.currentValue = context.parameters.optionsInput.raw;	
-		let params = {
-			rawOptions: context.parameters.optionsInput.attributes!.Options,
-			selectedKey: this.currentValue, 			
-			onChange: this.onChange, 
-			isDisabled : this.isDisabled, 
-			defaultValue : this.defaultValue, 
-			config: this.config ?? this.parseIconConfig("CircleShapeSolid",  context.parameters.icon?.raw ?? undefined, context.parameters.sortBy.raw)		
-		};			
-		return React.createElement(ColorfulOptionsetControl, params );
-	
-	}
-	
-
-	/**
-	 * Called when any value in the property bag has changed. This includes field values, data-sets, global values such as container height and width, offline status, control metadata values such as label, visible, etc.
-	 * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to names defined in the manifest, as well as utility functions
-	 */
-	public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement
-	{
-		return this.renderControl(context);
-	}
-
-	/** 
-	 * It is called by the framework prior to a control receiving new data. 
-	 * @returns an object based on nomenclature defined in manifest, expecting object[s] for property marked as “bound” or “output”
-	 */
-	public getOutputs(): IOutputs
-	{
-		return {
-			optionsInput: this.currentValue == null ? undefined : this.currentValue
-		};
-	}
-
-	/** 
-	 * Called when the control is to be removed from the DOM tree. Controls should use this call for cleanup.
-	 * i.e. cancelling any pending remote calls, removing listeners, etc.
-	 */
-	public destroy(): void
-	{		
-	}	
+    public destroy(): void {
+        // Nothing to clean up: the platform unmounts the React tree.
+    }
 }
